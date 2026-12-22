@@ -131,3 +131,15 @@
   .offer-card summary .offer-meta { grid-column: 1; grid-row: 2; }
   .offer-card summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 }
+
+/* Workshops: Kreisdiagramm im Einstieg */
+.hero-chord { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; }
+.chord-card { margin: 0; background: #FFFFFF; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(15, 61, 46, 0.10); padding: 12px 12px 18px; }
+.chord { width: 100%; aspect-ratio: 1 / 0.8; max-height: 600px; }
+@media (max-width: 560px) { .chord { aspect-ratio: 1 / 1; } }
+.chord-card figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--muted); padding: 4px 10px 0; }
+.chord-title { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.chord-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
+.chord-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chord-legend i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+@media (max-width: 960px) { .hero-chord { grid-template-columns: minmax(0, 1fr); } }
