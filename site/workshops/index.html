@@ -23,7 +23,7 @@
 </header>
 
 <main>
-  <section class="wrap hero">
+  <section class="wrap hero hero-chord">
     <div class="hero-text">
       <p class="eyebrow">Vantic Workshops</p>
       <h1>Workshops und Formate</h1>
@@ -33,10 +33,10 @@
         <a class="link-plain" href="#kontakt">Interesse anmelden</a>
       </div>
     </div>
-    <details class="offer-card" open aria-hidden="true">
-      <summary><span class="offer-title">Umsetzungs-Check</span><span class="offer-meta">2 Std. · CHF 750</span></summary>
-      <p class="offer-body">Was ist aus euren Vorsätzen geworden? In zwei Stunden ein ehrlicher Stand jeder Massnahme, die Ursachen auf drei Ebenen und ein nachjustierter Plan für die nächsten 90 Tage.</p>
-    </details>
+    <figure class="chord-card">
+      <div id="zusammenhang" class="chord" role="img" aria-label="Kreisdiagramm: alle Workshops und Skills von Vantic, nach Ebene gefärbt, mit ihren Verbindungen untereinander."></div>
+      <figcaption><span class="chord-title">Alles hängt zusammen</span> Workshops und Skills nach Ebene. Fahre über einen Bogen oder tippe darauf, um seine Verbindungen zu sehen. Ein Klick auf einen Workshop öffnet ihn unten.<span id="zusammenhang-legende" class="chord-legend"></span></figcaption>
+    </figure>
   </section>
 
   <section class="wrap section" aria-labelledby="kreislauf-titel">
@@ -53,7 +53,7 @@
     <h2 id="angebote-titel" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Angebotsübersicht</h2>
     <div class="offers">
 
-      <div class="offer-group">
+      <div class="offer-group" id="linie-strategie">
         <div class="offer-group-head"><span class="dot" style="background:var(--anthracite)"></span><h3>KI und Strategie</h3></div>
         <p class="offer-group-note">Wohin wollt ihr mit KI, und wie setzt ihr es um?</p>
         <div class="offer-grid">
@@ -85,7 +85,7 @@
         </div>
       </div>
 
-      <div class="offer-group">
+      <div class="offer-group" id="linie-organisation">
         <div class="offer-group-head"><span class="dot" style="background:var(--green)"></span><h3>Organisation und Prozesse</h3></div>
         <p class="offer-group-note">Wie fliesst die Arbeit, wer macht was, und wer entscheidet?</p>
         <div class="offer-grid">
@@ -107,7 +107,7 @@
         </div>
       </div>
 
-      <div class="offer-group">
+      <div class="offer-group" id="linie-mensch">
         <div class="offer-group-head"><span class="dot" style="background:var(--gold)"></span><h3>Mensch und Kultur</h3></div>
         <p class="offer-group-note">Wie führt ihr, wie arbeitet ihr zusammen, und wie geht es euch dabei?</p>
         <div class="offer-grid">
@@ -164,7 +164,7 @@
         </div>
       </div>
 
-      <div class="offer-group">
+      <div class="offer-group" id="linie-themenoffen">
         <div class="offer-group-head"><span class="dot" style="background:var(--anthracite); box-shadow: inset 0 0 0 3px var(--gold)"></span><h3>Themenoffen</h3></div>
         <p class="offer-group-note">Ein kurzes Sparring zu jeder Frage, egal auf welcher Ebene.</p>
         <div class="offer-grid offer-grid-2">
@@ -199,5 +199,7 @@
   </nav>
 </footer>
 
+<script src="../assets/vendor/echarts.min.js" defer></script>
+<script src="../assets/zusammenhang.js" defer></script>
 </body>
 </html>
