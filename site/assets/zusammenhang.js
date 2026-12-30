@@ -9,7 +9,7 @@
     L: { n: 'Mensch und Kultur: Führung', c: '#C99A2E' },
     B: { n: 'Mensch und Kultur: Führung und Teams', c: '#A87A0A' },
     T: { n: 'Mensch und Kultur: Teams', c: '#E2B04A' },
-    X: { n: 'Themenoffen', c: '#8A9096' }
+    X: { n: 'Offen für jedes Thema', c: '#8A9096' }
   };
   // [Name, Gruppe, Art] Art: W = Workshop, S = Skill
   var NODES = [
