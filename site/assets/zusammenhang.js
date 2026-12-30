@@ -54,29 +54,42 @@
   }).join('');
 
   var chart = echarts.init(el, null, { renderer: 'canvas' });
-  function small() { return el.clientWidth < 560; }
+  function small() { return el.clientWidth < 480; }
+  function mid() { return el.clientWidth < 760; }
+  function bucket() { return small() ? 0 : (mid() ? 1 : 2); }
   function option() {
     var s = small();
     return {
-      tooltip: {
-        confine: true,
-        formatter: function (p) {
-          if (p.dataType === 'edge') return p.data.source + ' und ' + p.data.target;
-          return '<b>' + p.name + '</b><br>' + GROUPS[p.data.g].n + '<br><span style="color:#6B7278">' + (p.data.art === 'W' ? 'Workshop, klicken zum Öffnen' : (ONLINE.indexOf(p.name) >= 0 ? 'Skill, klicken für die Skills-Seite' : 'Skill, im Workshop im Einsatz')) + '</span>';
-        }
-      },
+      backgroundColor: 'transparent',
+      tooltip: { show: false },
       series: [{
-        type: 'chord', center: ['50%', '50%'], radius: s ? ['86%', '92%'] : ['61%', '66%'], padAngle: 1.6, minAngle: 6, clockwise: true,
+        type: 'chord', center: ['50%', '50%'], radius: s ? ['86%', '92%'] : (mid() ? ['56%', '61%'] : ['70%', '75%']), padAngle: 1.6, minAngle: 6, clockwise: true,
         categories: cats.map(function (k) { return { name: GROUPS[k].n, itemStyle: { color: GROUPS[k].c } }; }),
         data: NODES.map(function (d) { return { name: d[0], g: d[1], art: d[2], category: cats.indexOf(d[1]), itemStyle: { color: GROUPS[d[1]].c } }; }),
         links: LINKS.map(function (l) { return { source: l[0], target: l[1], value: 1 }; }),
-        label: { show: !s, position: 'outside', fontSize: 10.5, color: '#14231C', formatter: function (p) { return SHORT[p.name] || p.name; } },
+        label: { show: !s, position: 'outside', fontSize: mid() ? 10.5 : 12.5, color: '#14231C', formatter: function (p) { return SHORT[p.name] || p.name; } },
         lineStyle: { color: 'gradient', opacity: 0.32 },
         emphasis: { focus: 'adjacency', lineStyle: { opacity: 0.78 } }
       }]
     };
   }
   chart.setOption(option());
+
+  // Statt eines Tooltips: Angaben zum Bogen in der Seitenleiste
+  var info = document.getElementById('zusammenhang-info');
+  var DEFAULT = '<small>Noch kein Bogen gewählt.</small>';
+  function art(d) { return d.art === 'W' ? 'Workshop, klicken zum Öffnen' : (ONLINE.indexOf(d.name) >= 0 ? 'Skill, klicken für die Skills-Seite' : 'Skill, im Workshop im Einsatz'); }
+  if (info) info.innerHTML = DEFAULT;
+  chart.on('mouseover', function (p) {
+    if (!info) return;
+    if (p.dataType === 'node') {
+      var n = LINKS.filter(function (l) { return l[0] === p.name || l[1] === p.name; }).length;
+      info.innerHTML = '<b>' + p.name + '</b>' + GROUPS[p.data.g].n + '<small>' + art(p.data) + ', ' + n + (n === 1 ? ' Verbindung' : ' Verbindungen') + '</small>';
+    } else if (p.dataType === 'edge') {
+      info.innerHTML = '<b>' + p.data.source + '</b>und ' + p.data.target;
+    }
+  });
+  chart.on('globalout', function () { if (info) info.innerHTML = DEFAULT; });
 
   // Klick auf einen Workshop öffnet die passende Karte, Klick auf einen Skill führt zur Skills-Seite
   chart.on('click', function (p) {
@@ -94,11 +107,12 @@
     }
   });
 
-  var w = el.clientWidth;
+  var w = el.clientWidth, bk = bucket();
   window.addEventListener('resize', function () {
     if (Math.abs(el.clientWidth - w) < 4) return;
-    var before = w < 560; w = el.clientWidth;
+    w = el.clientWidth;
     chart.resize();
-    if (before !== small()) chart.setOption(option(), true);
+    var nb = bucket();
+    if (nb !== bk) { bk = nb; chart.setOption(option(), true); }
   });
 })();
