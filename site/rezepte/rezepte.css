@@ -69,3 +69,8 @@ body { margin: 0; background: var(--ground); color: var(--ink); font-family: var
 .notiz { margin-top: 16px; font-size: 0.9rem; color: var(--muted); font-style: italic; }
 
 .fuss { text-align: center; padding: 40px 24px 60px; color: var(--muted); font-size: 0.85rem; }
+
+.rezept-bild { margin: 0 0 28px; }
+.rezept-bild img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.rezept-bild figcaption { color: var(--muted); font-size: 0.8rem; font-style: italic; margin-top: 6px; }
+.notiz a { color: var(--green); overflow-wrap: anywhere; }

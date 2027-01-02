@@ -156,6 +156,19 @@ def gruppen_zu_html(zeilen, geordnet):
     return "".join(html)
 
 
+NOTIZ_RE = re.compile(r"^\*{0,2}(Tipp|Hinweis|Dazu passt|Quelle)\b[^:]*:", re.I)
+ZEIT_RE = re.compile(r"^\*?((Vorbereitung|Aktive Zeit|Zubereitungszeit|Gesamtzeit)\b.*?)\*?$", re.I)
+BILD_ENDUNGEN = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def inline(text):
+    """Escaped Text mit **fett**, *kursiv* und [Links](https://...)."""
+    text = esc(text).replace('"', "&quot;")
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" rel="noopener" target="_blank">\1</a>', text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    return re.sub(r"(?<!\w)\*([^*]+)\*(?!\w)", r"<em>\1</em>", text)
+
+
 def parse_rezept(text):
     """Liest ein Rezept im Format des rezept-creator Skills (Titel, **Für X Personen**,
     optionale #hashtags, **Zutaten**/**Zubereitung**/**Notiz**, je mit **Komponente**-Titeln)."""
@@ -163,6 +176,7 @@ def parse_rezept(text):
     angaben = ""
     tags = []
     abschnitt = None
+    zeit = ""
     zutaten_zeilen, zubereitung_zeilen, notiz_zeilen = [], [], []
     for raw in text.replace("\r\n", "\n").split("\n"):
         zeile = raw.strip()
@@ -172,6 +186,16 @@ def parse_rezept(text):
                 titel = m.group(1)
             continue
         if not zeile:
+            continue
+        if NOTIZ_RE.match(zeile):
+            notiz_zeilen.append(zeile)
+            continue
+        m = ZEIT_RE.match(zeile)
+        if m and abschnitt is None:
+            zeit = m.group(1)
+            continue
+        if zeile.strip("*# ").lower() in ("tipp", "tipps"):
+            abschnitt = "notiz"
             continue
         m = TAGS_RE.match(zeile)
         if m:
@@ -202,7 +226,8 @@ def parse_rezept(text):
         "tags": tags,
         "zutaten_html": gruppen_zu_html(zutaten_zeilen, geordnet=False),
         "zubereitung_html": gruppen_zu_html(zubereitung_zeilen, geordnet=True),
-        "notiz": " ".join(notiz_zeilen).strip(),
+        "zeit": zeit,
+        "notiz_html": "".join(f'<p class="notiz">{inline(z)}</p>' for z in notiz_zeilen),
     }
 
 
@@ -218,6 +243,16 @@ def build_rezepte():
         slug = re.sub(r"[^a-z0-9]+", "-", rezept["titel"].lower()).strip("-") or datei.stem
         rezept["id"] = slug
         rezept["quelle"] = datei.name
+        # Foto: rezepte/bilder/<gleicher Name wie die .md-Datei>.jpg
+        rezept["bild"] = ""
+        for endung in BILD_ENDUNGEN:
+            bild = REZEPTE_DIR / "bilder" / (datei.stem + endung)
+            if bild.exists():
+                ziel = REZEPTE_OUT / "bilder" / (slug + endung)
+                ziel.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bild, ziel)
+                rezept["bild"] = "bilder/" + ziel.name
+                break
         rezepte.append(rezept)
     return rezepte
 

@@ -31,10 +31,12 @@
       '<h2>' + escHtml(r.titel) + '</h2>' +
       (r.angaben ? '<p class="angaben">' + escHtml(r.angaben) + '</p>' : '') +
       (hashtags ? '<p class="hashtags">' + escHtml(hashtags) + '</p>' : '') +
+      (r.zeit ? '<p class="angaben">' + escHtml(r.zeit) + '</p>' : '') +
+      (r.bild ? '<figure class="rezept-bild"><img src="' + escHtml(r.bild) + '" alt="Serviervorschlag"><figcaption>Serviervorschlag (KI-generiertes Bild)</figcaption></figure>' : '') +
       '<div class="rezept-grid">' +
       '<div class="zutaten"><h3>Zutaten</h3>' + r.zutaten_html + '</div>' +
       '<div class="zubereitung"><h3>Zubereitung</h3>' + r.zubereitung_html +
-      (r.notiz ? '<p class="notiz">Notiz: ' + escHtml(r.notiz) + '</p>' : '') +
+      (r.notiz_html || '') +
       '</div>' +
       '</div>' +
       '</article>'
